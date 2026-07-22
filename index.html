@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALICE IN WONDERLAND</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-image: linear-gradient(135deg, rgba(18, 6, 24, 0.7), rgba(47, 14, 74, 0.7)), url("audio/video/img/tela.ng.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .tela {
+      display: none;
+      width: min(960px, 100%);
+    }
+
+    #menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    #titulo {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      margin: 0 0 12px;
+      color: #fff;
+      text-shadow: 0 0 7px #ff5a5a, 0 0 12px #ff1f1f, 0 0 18px #ff0000;
+      letter-spacing: 2px;
+    }
+
+    .painel {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e1e1e;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+    }
+
+    #menu button, #como button, #vitoria button, #jogo button {
+      min-width: 210px;
+      margin: 6px 0;
+    }
+
+    #menu button {
+      background: linear-gradient(135deg, #fff3de, #f5cf95);
+      color: #3c240f;
+    }
+
+    #gameBox {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #tabuleiro {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .letra {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 12px;
+      background: #1b4dc1;
+      color: white;
+    }
+
+    #letrasDisponiveis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(48px, 60px));
+      gap: 10px;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    #letrasDisponiveis button {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #ffffff;
+      color: #1f1f1f;
+      font-size: 1.1rem;
+      padding: 0;
+    }
+
+    #mapaJogo {
+      position: relative;
+      min-height: 440px;
+      margin-top: 16px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.10);
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .fase {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      font-size: 0.95rem;
+      background: #d63f3f;
+      color: white;
+      border: 3px solid #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .fase:hover { transform: scale(1.08); }
+
+    .fase.atual {
+      animation: pulse 0.9s infinite alternate;
+      box-shadow: 0 0 20px #7cf4ff;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .animVitoria {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 0 0 12px;
+      color: #ffcb3d;
+      text-shadow: 0 0 10px #ff8f00;
+    }
+
+    .docs {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="menu" class="tela" style="display:block">
+    <div class="painel">
+      <h1 id="titulo">ALICE IN WONDERLAND</h1>
+      <button onclick="continuarJogo()">⏳ Continuar</button>
+      <button onclick="abrirMapa()">🎩 Novo jogo</button>
+      <button onclick="como()">📜 Sobre</button>
+      <button onclick="resetarJogo()">♠ Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="como" class="tela">
+    <div class="painel">
+      <h2>Como jogar</h2>
+      <p class="docs">Complete as palavras clicando nas letras disponíveis. Cada fase revela uma nova pista do universo de Alice.</p>
+      <button onclick="menu()">Voltar</button>
+    </div>
+  </div>
+
+  <div id="mapa" class="tela">
+    <div class="painel">
+      <h2>🗺️ Mapa de fases</h2>
+      <div id="mapaJogo"></div>
+      <button onclick="menu()">Voltar ao menu</button>
+    </div>
+  </div>
+
+  <div id="jogo" class="tela">
+    <div id="gameBox" class="painel">
+      <h2 id="faseTitulo"></h2>
+      <h3 id="charada"></h3>
+      <div id="tabuleiro"></div>
+      <div id="letrasDisponiveis"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button onclick="verificar()">✔ Verificar</button>
+        <button onclick="apagarLetra()">⌫ Apagar</button>
+        <button onclick="voltarMapa()">⬅ Voltar</button>
+      </div>
+      <p id="fala"></p>
+      <p id="mensagem"></p>
+    </div>
+  </div>
+
+  <div id="vitoria" class="tela">
+    <div class="painel" style="text-align:center;">
+      <h1 class="animVitoria">🏆 Você venceu!</h1>
+      <p class="docs">Você resolveu todos os mistérios e chegou ao fim da aventura.</p>
+      <button onclick="menu()">Voltar ao menu</button>
+    </div>
+  </div>
+
+  <script>
+    const fases = [
+      { charada: "Sou a menina que atravessou a toca do coelho.", resposta: "alice" },
+      { charada: "Estou sempre atrasado e carrego um relógio.", resposta: "coelho" },
+      { charada: "Meu sorriso permanece quando desapareço.", resposta: "cheshire" },
+      { charada: "Sou a rainha que manda cortar cabeças.", resposta: "copas" },
+      { charada: "Sou o chapeleiro mais maluco da literatura.", resposta: "chapeleiro" },
+      { charada: "Durmo durante a festa do chá.", resposta: "dormidongo" },
+      { charada: "Fumo narguilé e faço perguntas estranhas.", resposta: "lagarta" },
+      { charada: "Posso fazer Alice crescer ou diminuir.", resposta: "cogumelo" },
+      { charada: "Sou uma pequena porta para um grande jardim.", resposta: "porta" },
+      { charada: "Abro a entrada para o jardim encantado.", resposta: "chave" }
+    ];
+
+    const emojisMapa = ["🐇", "🎩", "👑", "🐱", "🃏", "🍄", "⏰", "🚪", "🔑", "🫖"];
+
+    let faseAtual = Number(localStorage.getItem("faseAlice") || 0);
+    let palavra = "";
+    let resposta = [];
+
+    function menu() {
+      trocarTela("menu");
+    }
+
+    function como() {
+      trocarTela("como");
+    }
+
+    function abrirMapa() {
+      faseAtual = 0;
+      localStorage.setItem("faseAlice", "0");
+      trocarTela("mapa");
+      criarMapa();
+    }
+
+    function continuarJogo() {
+      abrirFase(faseAtual);
+    }
+
+    function resetarJogo() {
+      localStorage.removeItem("faseAlice");
+      faseAtual = 0;
+      menu();
+    }
+
+    function trocarTela(id) {
+      document.querySelectorAll(".tela").forEach((tela) => {
+        tela.style.display = "none";
+      });
+      document.getElementById(id).style.display = "block";
+    }
+
+    function criarMapa() {
+      const mapaDiv = document.getElementById("mapaJogo");
+      mapaDiv.innerHTML = "";
+
+      const colunas = 4;
+      const espacamentoX = 140;
+      const espacamentoY = 120;
+
+      for (let i = 0; i < fases.length; i += 1) {
+        const linha = Math.floor(i / colunas);
+        let coluna = i % colunas;
+
+        if (linha % 2 !== 0) {
+          coluna = colunas - 1 - coluna;
+        }
+
+        const x = 40 + coluna * espacamentoX;
+        const y = 30 + linha * espacamentoY;
+
+        const fase = document.createElement("div");
+        fase.className = "fase";
+        fase.innerHTML = `${emojisMapa[i % emojisMapa.length]}<br>${i + 1}`;
+        fase.style.left = `${x}px`;
+        fase.style.top = `${y}px`;
+
+        if (i === faseAtual) {
+          fase.classList.add("atual");
+        }
+
+        fase.onclick = () => {
+          abrirFase(i);
+        };
+
+        mapaDiv.appendChild(fase);
+      }
+    }
+
+    function abrirFase(n) {
+      if (n >= fases.length) {
+        trocarTela("vitoria");
+        return;
+      }
+
+      faseAtual = n;
+      localStorage.setItem("faseAlice", String(faseAtual));
+      palavra = fases[n].resposta;
+      resposta = [];
+      trocarTela("jogo");
+      document.getElementById("faseTitulo").textContent = `Fase ${n + 1}`;
+      document.getElementById("charada").textContent = fases[n].charada;
+      document.getElementById("fala").textContent = "";
+      document.getElementById("mensagem").textContent = "";
+      desenhar();
+    }
+
+    function desenhar() {
+      const tab = document.getElementById("tabuleiro");
+      tab.innerHTML = "";
+
+      for (let i = 0; i < palavra.length; i += 1) {
+        const casa = document.createElement("div");
+        casa.className = "letra";
+        casa.textContent = "_";
+        tab.appendChild(casa);
+      }
+
+      const letras = palavra.toUpperCase().split("");
+      const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+      while (letras.length < 20) {
+        letras.push(alfabeto[Math.floor(Math.random() * alfabeto.length)]);
+      }
+
+      for (let i = letras.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [letras[i], letras[j]] = [letras[j], letras[i]];
+      }
+
+      const area = document.getElementById("letrasDisponiveis");
+      area.innerHTML = "";
+
+      letras.forEach((letra) => {
+        const botao = document.createElement("button");
+        botao.textContent = letra;
+        botao.onclick = () => {
+          resposta.push(letra);
+          atualizar();
+        };
+        area.appendChild(botao);
+      });
+    }
+
+    function atualizar() {
+      const casas = document.querySelectorAll("#tabuleiro .letra");
+      for (let i = 0; i < casas.length; i += 1) {
+        casas[i].textContent = resposta[i] || "_";
+      }
+    }
+
+    function apagarLetra() {
+      resposta.pop();
+      atualizar();
+    }
+
+    function verificar() {
+      const tentativa = resposta.join("").toLowerCase();
+      if (tentativa === palavra.toLowerCase()) {
+        document.getElementById("mensagem").textContent = "🎉 Acertou!";
+        faseAtual += 1;
+        localStorage.setItem("faseAlice", String(faseAtual));
+        if (faseAtual >= fases.length) {
+          trocarTela("vitoria");
+        } else {
+          abrirFase(faseAtual);
+        }
+      } else {
+        document.getElementById("mensagem").textContent = "❌ Tente novamente";
+        resposta = [];
+        atualizar();
+      }
+    }
+
+    function voltarMapa() {
+      trocarTela("mapa");
+      criarMapa();
+    }
+
+    menu();
+  </script>
+</body>
+</html>
