@@ -416,9 +416,7 @@ function criarMapa(){
     fase.style.left = x + "px";
     fase.style.top = y + "px";
 
-    if(i<=faseAtual){
-    abrirFase(i);
-}
+    fase.onclick = function(){ abrirFase(i); }
 
     mapaDiv.appendChild(fase);
   }
@@ -434,6 +432,7 @@ faseAtual = n;
 
 if(faseAtual >= fases.length){
 trocarTela("vitoria");
+localStorage.setItem("faseAlice", faseAtual);
 return;
 }
 
@@ -447,6 +446,8 @@ document.getElementById("faseTitulo").innerText =
 
 document.getElementById("charada").innerText =
 fases[n].charada;
+
+localStorage.setItem("faseAlice", faseAtual);
 
 desenhar();
 }
@@ -478,11 +479,13 @@ while (letras.length < 20) {
     let letra = alfabeto[Math.floor(Math.random() * alfabeto.length)];
     letras.push(letra);
 }
+
+// Embaralha as letras
 for (let i = letras.length - 1; i > 0; i--) {
     let j = Math.floor(Math.random() * (i + 1));
     [letras[i], letras[j]] = [letras[j], letras[i]];
 }
-  letras.sort(() => Math.random() - 0.5);
+
   let area=document.getElementById("letrasDisponiveis"); area.innerHTML="";
   letras.forEach(l=>{
     let b=document.createElement("button"); b.innerText=l;
@@ -505,8 +508,8 @@ function verificar(){
   let tentativa = resposta.join("");
   if(tentativa.toLowerCase()===palavra.toLowerCase()){
     document.getElementById("mensagem").innerText="🎉 Acertou!";
-    document.getElementById("mensagem").innerHTML="";
     faseAtual++;
+    localStorage.setItem("faseAlice", faseAtual);
   if(faseAtual>=fases.length){ trocarTela("vitoria"); }
   else{ abrirFase(faseAtual); }
   } else{
@@ -515,22 +518,11 @@ function verificar(){
     atualizar();
   }
 }
+
 // fun voltar //
 function voltarMapa(){
   trocarTela("mapa");
   criarMapa();
-}
-
-
-let lista = frases[p];
-
-function mostrarFrase(personagem){
-
-    let lista = frases[personagem];
-
-    document.getElementById("fala").innerText =
-        lista[Math.floor(Math.random()*lista.length)];
-
 }
 
 // Inicializar
