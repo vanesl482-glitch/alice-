@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<title>ALICE IN THE WONDERLAND</title>
+<title>LILIY IN THE WONDERLAND</title>
 <style>
 /* === Fundo GAME === */
 
@@ -38,76 +38,129 @@ body {
 /* === Telas === */
 .tela{ display:none; }
 
-/* === Menu === */
-h1{ font-size:48px; text-shadow:3px 3px 10px rgba(0,0,0,0.5); }
+/* ================================
+   MENU RESPONSIVO - CELULAR
+================================ */
 
-/* === Caixa do jogo === */
-#gameBox{
-background:rgba(255,255,255,0.92);
-  color:rgb(19, 8, 8); max-width:520px;
-width:90%;
-  margin:auto; padding:30px;
-  border-radius:20px; box-shadow:0 0 40px rgba(0,0,0,0.4);
-  position:relative;
+#menu {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px 15px 30px;
+    gap: 14px;
+
+    position: relative;
 }
 
-/* === Botões === */
-@font-face{
-    font-family:"AliceFont";
-    src:url("audio/video/video/Alice_in_Wonderland_3.ttf");
-}
-#menu{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-    gap:20px;
-}
-#menu button{
-    font-family:"AliceFont";
-    font-size:42px;
-    letter-spacing:2px;
-    color:#2a1608;
-}
+/* Título */
+#titulo {
+    font-family: "AliceFont";
+    font-size: clamp(38px, 8vw, 70px);
+    line-height: 0.95;
+    text-align: center;
 
+    color: white;
 
-#botaoPlay{
-    width:250px;
-    cursor:pointer;
-    transition:0.3s;
+    text-shadow:
+        0 0 8px rgb(155,17,17),
+        0 0 18px rgb(231,5,5),
+        0 0 30px rgb(253,6,6);
+
+    margin: 20px 0 15px;
+
+    max-width: 95%;
 }
 
-#botaoPlay:hover{
-    transform:scale(1.1);
+/* Botões principais */
+#menu button {
+    width: min(82%, 360px);
+
+    min-height: 62px;
+
+    padding: 14px 20px;
+
+    box-sizing: border-box;
+
+    font-family: "AliceFont";
+    font-size: clamp(20px, 5vw, 28px);
+
+    letter-spacing: 1px;
+
+    color: #2a1608;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #fff9e9,
+            #eee0c2
+        );
+
+    border: 3px solid #6e5036;
+
+    border-radius: 22px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #8b6b4a,
+        0 8px 15px rgba(0,0,0,0.35);
+
+    transition: 0.2s;
 }
-#menu button{
-    width:280px;
-    padding:18px 35px;
-    font-size:22px;
 
-    border:none;
-    border-radius:20px;
+/* Quando toca no botão */
+#menu button:active {
+    transform: translateY(5px);
 
-    background:linear-gradient(45deg,hsl(0, 19%, 93%),#f3f1f1);
-
-    color:#0f0e0e;
-    cursor:pointer;
-}
-.menuBotao:hover{
-
-transform:
-
-translateY(-5px)
-
-scale(1.05);
-
-box-shadow:
-
-0 0 25px gold;
-
+    box-shadow:
+        0 1px 0 #8b6b4a,
+        0 3px 8px rgba(0,0,0,0.3);
 }
 
+/* Computador */
+@media (min-width: 700px) {
+
+    #menu {
+        gap: 18px;
+        padding-top: 30px;
+    }
+
+    #menu button {
+        width: 280px;
+        min-height: 65px;
+    }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center center;
+    }
+
+    #menu {
+        justify-content: flex-start;
+        padding-top: 18px;
+    }
+
+    #titulo {
+        margin-top: 10px;
+        margin-bottom: 12px;
+    }
+
+    #menu button {
+        width: 82%;
+        min-height: 58px;
+        padding: 12px 15px;
+    }
+}
 /* === Tabuleiro === */
 #tabuleiro{ display:flex; justify-content:center; gap:10px; margin:20px; }
 .letra{
@@ -156,67 +209,33 @@ box-shadow:
 </head>
 <body>
 
-
-
 <!-- === MENU === -->
+
 <div id="menu" class="tela" style="display:block">
-<h1 id="titulo">
-ALICE IN WONDERLAND
-</h1>
-<button onclick="continuarJogo()">⏳ CONTINUE</button>
 
-<button onclick="abrirMapa()">🎩NEW GAME</button>
+    <h1 id="titulo">
+        ALICE<br>
+        IN WONDERLAND
+    </h1>
 
-<button onclick="como()"> 📜ABOUT</button>
+    <button onclick="continuarJogo()">
+        CONTINUE
+    </button>
 
-<button onclick="resetarJogo()">♠RESET TO PLAY</button>
-</div>
+    <button onclick="abrirMapa()">
+        NEW GAME
+    </button>
 
-<!-- === Como jogar === -->
-<div id="como" class="tela">
-  <h2>Como Jogar</h2>
-  <p>Complete as palavras clicando nas letras disponíveis!</p>
-  <button onclick="menu()">Voltar</button>
-</div>
+    <button onclick="como()">
+        ABOUT
+    </button>
 
-<!-- === Mapa === -->
-<div id="mapa" class="tela">
-  <h2>🗺️ Mapa de Fases</h2>
-  <canvas id="canvasTrilha"></canvas>
-  <div id="mapaJogo"></div>
-</div>
-
-<!-- === Jogo === -->
-<div id="jogo" class="tela">
-  <div id="gameBox">
-    <h2 id="faseTitulo"></h2>
-    <h3 id="charada"></h3>
-    <div id="tabuleiro"></div>
-    <div id="letrasDisponiveis"></div>
-
-    <button onclick="verificar()">Verificar</button>
-
-    <button onclick="apagarLetra()">⌫ Apagar</button>
-   
-    <button onclick="voltarMapa()">⬅ Voltar</button>
-    
-
-   <h3>Alice está de volta!</h3>
-
-<p id="fala"></p>
-<p id="mensagem"></p>
+    <button onclick="resetarJogo()">
+        RESET TO PLAY
+    </button>
 
 </div>
 
-</div>
-
-<!-- === Vitória === -->
-<div id="vitoria" class="tela">
-  <h1 class="animVitoria">🏆 Você venceu!</h1>
-  <h2>Você resolveu todos os mistérios!</h2>
-  <p id="pontuacaoFinal"></p>
-  <button onclick="menu()">Voltar ao menu</button>
-</div>
 
 <!-- Música -->
 <audio id="musica" loop>
@@ -416,8 +435,14 @@ function criarMapa(){
     fase.style.left = x + "px";
     fase.style.top = y + "px";
 
-    fase.onclick = function(){ abrirFase(i); }
+if(i === faseAtual){
+    fase.classList.add("atual");
+}
 
+fase.style.left = x + "px";
+fase.style.top = y + "px";
+
+mapaDiv.appendChild(fase);
     mapaDiv.appendChild(fase);
   }
 
@@ -432,7 +457,6 @@ faseAtual = n;
 
 if(faseAtual >= fases.length){
 trocarTela("vitoria");
-localStorage.setItem("faseAlice", faseAtual);
 return;
 }
 
@@ -446,8 +470,6 @@ document.getElementById("faseTitulo").innerText =
 
 document.getElementById("charada").innerText =
 fases[n].charada;
-
-localStorage.setItem("faseAlice", faseAtual);
 
 desenhar();
 }
@@ -479,13 +501,11 @@ while (letras.length < 20) {
     let letra = alfabeto[Math.floor(Math.random() * alfabeto.length)];
     letras.push(letra);
 }
-
-// Embaralha as letras
 for (let i = letras.length - 1; i > 0; i--) {
     let j = Math.floor(Math.random() * (i + 1));
     [letras[i], letras[j]] = [letras[j], letras[i]];
 }
-
+  letras.sort(() => Math.random() - 0.5);
   let area=document.getElementById("letrasDisponiveis"); area.innerHTML="";
   letras.forEach(l=>{
     let b=document.createElement("button"); b.innerText=l;
@@ -508,8 +528,8 @@ function verificar(){
   let tentativa = resposta.join("");
   if(tentativa.toLowerCase()===palavra.toLowerCase()){
     document.getElementById("mensagem").innerText="🎉 Acertou!";
+    document.getElementById("mensagem").innerHTML="";
     faseAtual++;
-    localStorage.setItem("faseAlice", faseAtual);
   if(faseAtual>=fases.length){ trocarTela("vitoria"); }
   else{ abrirFase(faseAtual); }
   } else{
@@ -518,7 +538,6 @@ function verificar(){
     atualizar();
   }
 }
-
 // fun voltar //
 function voltarMapa(){
   trocarTela("mapa");
@@ -531,3 +550,4 @@ menu();
 </script>
 </body>
 </html>
+
